@@ -48,7 +48,7 @@ async function submitForm() {
       body: { transcript: transcript.value }
     })
     //TODO: don't allow fallback?
-    result.value = res?.analysis ?? res
+    result.value = res?.trials ?? res
   } catch (err) {
     error.value = err?.message ?? String(err)
   } finally {
