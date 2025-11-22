@@ -1,0 +1,31 @@
+Setting: Primary Care Clinic
+Participants:
+- Dr. Lisa Chen, MD (Primary Care Physician)
+- Mr. David Ramirez, 52-year-old male patient
+
+Doctor-Patient Visit Transcript
+Dr. Chen: Good morning, Mr. Ramirez. How are you feeling today?
+Mr. Ramirez: Morning, Dr. Chen. I’ve been feeling more tired than usual lately, and I’ve had this dull ache in my lower back for the past couple of weeks.
+Dr. Chen: I’m sorry to hear that. Let’s start with your fatigue. When did it begin, and is it constant or does it come and go?
+Mr. Ramirez: It started maybe three weeks ago. It’s pretty constant. I wake up tired, and by mid-afternoon, I feel like I need a nap.
+Dr. Chen: Got it. Any changes in your sleep, appetite, or weight?
+Mr. Ramirez: I’ve been sleeping okay, maybe 6 hours a night. My appetite is normal, but I’ve lost about 6 pounds without trying.
+Dr. Chen: That’s helpful to know. Now about the back pain—can you describe it more? Does it radiate anywhere?
+Mr. Ramirez: It’s a dull ache, mostly in the lower back. Sometimes it shoots down my left leg, especially when I’ve been sitting for a while.
+Dr. Chen: Any numbness or tingling?
+Mr. Ramirez: Yes, some tingling in my left foot.
+Dr. Chen: Okay. Let’s review your medical history. You have type 2 diabetes, diagnosed 8 years ago, and you’re on metformin. Any recent changes in your blood sugar control?
+Mr. Ramirez: My last A1C was 7.8%, a bit higher than usual. I’ve been under a lot of stress at work.
+Dr. Chen: Understood. Any history of back injuries or surgeries?
+Mr. Ramirez: No surgeries. I had a minor back strain about 10 years ago, but nothing since.
+Dr. Chen: I’d like to do a physical exam to check your reflexes, muscle strength, and sensation in your legs.
+[Dr. Chen performs a focused neurological and musculoskeletal exam.]
+Dr. Chen: You have some decreased sensation in your left foot and a positive straight leg raise test on that side, which suggests possible nerve root irritation—likely sciatica, possibly from a herniated disc.
+Mr. Ramirez: That sounds serious.
+Dr. Chen: It can be painful, but most cases improve with conservative treatment. I recommend starting with physical therapy, NSAIDs like naproxen for pain, and avoiding heavy lifting. If symptoms persist or worsen, we may consider imaging like an MRI.
+Mr. Ramirez: Okay, that sounds reasonable.
+Dr. Chen: I also want to run some blood tests to check your kidney function, vitamin B12 levels, and thyroid—just to rule out other causes of fatigue and weight loss.
+Mr. Ramirez: Sure, I can do that today.
+Dr. Chen: Great. I’ll send the referral for physical therapy and order the labs. Let’s follow up in two weeks to review the results and see how you’re doing.
+Mr. Ramirez: Thanks, Dr. Chen. I appreciate it.
+Dr. Chen: You’re welcome, David. Take care, and call us if anything worsens before your next visit.
