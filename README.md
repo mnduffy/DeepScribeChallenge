@@ -20,7 +20,7 @@ Development was iterative: scaffold the project, integrate the ClinicalTrials AP
 
 ## Link to deployed demo
 
-(Add deployment link here)
+https://duffy-deep-scribe-challenge.vercel.app/
 
 ## How to run locally
 
@@ -50,6 +50,6 @@ npm run dev
 
 ## Assumptions made
 
-I made many assumptions when extracting information via LLM, filtering clinical trials, and deciding what to display to users. These decisions were influenced by limited domain knowledge and time constraints. For a production release, I would consult a subject-matter expert to refine these choices.
+I made many assumptions about what data was relevant when extracting information via LLM, filtering clinical trials, and presenting to users. For example, the problem statement was about "connecting patients with relevant clinical trials", so I assumed trials that are completed or not recruiting are not relevant. These decisions were influenced by limited domain knowledge and time constraints. For a production release, I would consult a subject-matter expert to refine these choices.
 
-This prototype assumes it is acceptable to send the full transcript to an LLM. For production use involving protected health information, enforce HIPAA compliance by redacting sensitive data, using a compliant vendor, or self-hosting a model.
+This prototype assumes it is acceptable to send the full transcript to an LLM. For production use involving protected health information, enforce HIPAA compliance by using a compliant vendor, redacting sensitive data, or self-hosting a model.
