@@ -70,20 +70,20 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import type { Trial } from '../server/types'
 
-const transcript = ref('')
-const result = ref(null)
-const loading = ref(false)
-const error = ref(null)
+const transcript = ref<string>('')
+const result = ref<Trial[] | null>(null)
+const loading = ref<boolean>(false)
+const error = ref<string | null>(null)
 
-const columns = computed(() => {
+const columns = computed<string[]>(() => {
   const val = result.value
   if (!Array.isArray(val) || !val.length) return []
-  return Object.keys(val[0]);
+  return Object.keys(val[0] as Record<string, any>)
 })
 
 function formatValue(v: any): string {
-  // Handle arrays recursively
   if (Array.isArray(v)) return v.map(formatValue).join(', ')
   if (v === null || v === undefined) return ''
   if (typeof v === 'object') return JSON.stringify(v)
@@ -95,14 +95,13 @@ async function submitForm() {
   error.value = null
   result.value = null
   try {
-    //TODO: can we type this with server api types?
-    const res = await $fetch('/api/analyzeTranscript', {
+    const res = await $fetch<{trials: Trial[]}>('/api/analyzeTranscript', {
       method: 'POST',
       body: { transcript: transcript.value }
     })
-    //TODO: don't allow fallback?
-    result.value = res?.trials ?? res
-  } catch (err) {
+
+    result.value = res.trials ?? null
+  } catch (err: any) {
     error.value = err?.message ?? String(err)
   } finally {
     loading.value = false

@@ -1,22 +1,22 @@
-//TODO: rename file/route to something more about finding trials? Analyze is vague
 import OpenAI from 'openai'
 import { zodTextFormat } from 'openai/helpers/zod.mjs'
 import { z } from 'zod'
+import type { AIExtractionResult, Trial } from '../types'
 
 export default defineEventHandler(async (event) => {
     const body = await readBody(event);
-    const transcript: string = body?.transcript
+    const transcript: string | undefined = body?.transcript
 
     if (!transcript) {
         return createError({ statusCode: 400, statusMessage: 'transcript is required in the request body' })
     }
 
     try {
-        const aiExtractedData = await doAIAnalysis(transcript)
+        const aiExtractedData: AIExtractionResult = await doAIAnalysis(transcript)
 
         console.log('AI Extracted Data:', aiExtractedData);
 
-        const trials = await fetchTrials(aiExtractedData, 10)
+        const trials: Trial[] = await fetchTrials(aiExtractedData, 10)
 
         return { trials }
     } catch (err: any) {
@@ -34,10 +34,10 @@ const promptResultSchema = z.object({
     locations_preference: z.array(z.string()).nullable().optional()
 }).strict()
 
-async function doAIAnalysis(transcript: string) {
+async function doAIAnalysis(transcript: string): Promise<AIExtractionResult> {
     const OPENAI_KEY = process.env.OPENAI_API_KEY
     if (!OPENAI_KEY) {
-        return createError({ statusCode: 500, statusMessage: 'OPENAI_API_KEY not set in environment' })
+        throw createError({ statusCode: 500, statusMessage: 'OPENAI_API_KEY not set in environment' })
     }
 
     const SYSTEM_PROMPT = `You are a structured-extraction assistant. Your only task is to extract clinical fields from the provided transcript and output exactly one JSON object that conforms to the supplied JSON schema. Output nothing except the JSON object (no explanation, no markdown, no line prefixes). If a field is unknown, set null (for single values) or an empty array (for lists). Standardize sex values to "male" or "female" where possible. Standarize age values to an integer number of years. For dates, prefer ISO YYYY-MM-DD when available; otherwise null.`
@@ -62,14 +62,14 @@ async function doAIAnalysis(transcript: string) {
         throw new Error("Error response")
     }
 
-    return response.output_parsed;
+    // Cast to the extraction result type; the Zod formatting should ensure shape.
+    return response.output_parsed as AIExtractionResult;
 }
 
-//TODO: better type for aiExtractedData?
-async function fetchTrials(aiExtractedData, maxResults: number) {
+// Use the shared type for the AI extracted data and return typed trials
+async function fetchTrials(aiExtractedData: AIExtractionResult, maxResults: number): Promise<Trial[]> {
     const baseUrl = 'https://clinicaltrials.gov/api/v2/studies'
 
-    //TODO: check that eligibilityModule max/min age and sex used for filtering -- Don't see anything for searching in EligibilitySearch area???
 
     const params = new URLSearchParams()
     // Request JSON and limit the page size to the requested max results
@@ -79,46 +79,35 @@ async function fetchTrials(aiExtractedData, maxResults: number) {
     // Assuming trials that are completed or not recruiting are not relevant
     params.set('filter.overallStatus', ['ENROLLING_BY_INVITATION', 'NOT_YET_RECRUITING', 'RECRUITING', 'SUSPENDED', 'AVAILABLE', 'TEMPORARILY_NOT_AVAILABLE', 'APPROVED_FOR_MARKETING', 'UNKNOWN'].join('|'))
 
-    // Request a small set of fields to keep results compact. The API supports
-    // a `fields` param to select summary fields; these names are commonly
-    // returned in the list endpoint.
-    //TODO: consider setting this if it helps make the needed data smaller
-    // params.set('fields', 'NCTId,BriefTitle,BriefSummary,Condition')
-
     // Build search params from the extracted AI data.
     // Conditions -> query.cond
-    if (Array.isArray(aiExtractedData?.conditions) && aiExtractedData.conditions.length) {
+    if (Array.isArray(aiExtractedData.conditions) && aiExtractedData.conditions.length) {
         params.set('query.cond', aiExtractedData.conditions.join(' OR '))
     }
 
     // Location preferences -> query.locn
-    if (Array.isArray(aiExtractedData?.locations_preference) && aiExtractedData.locations_preference.length) {
+    if (Array.isArray(aiExtractedData.locations_preference) && aiExtractedData.locations_preference.length) {
         params.set('query.locn', aiExtractedData.locations_preference.join(' OR '))
     }
 
-    //TODO: query.outc (outcomes) ???
-    //TODO: query.patient -  doesn't seem useful?
-    //TODO: query.term (general search) ???
-
     // Interventions and treatments -> query.intr
     let interventionParts = [];
-    if (Array.isArray(aiExtractedData?.interventions) && aiExtractedData.interventions.length) {
+    if (Array.isArray(aiExtractedData.interventions) && aiExtractedData.interventions.length) {
         interventionParts.push(...aiExtractedData.interventions)
     }
-    if (Array.isArray(aiExtractedData?.treatments) && aiExtractedData.treatments.length) {
+    if (Array.isArray(aiExtractedData.treatments) && aiExtractedData.treatments.length) {
         interventionParts.push(...aiExtractedData.treatments)
     }
     if (interventionParts.length) {
         params.set('query.intr', interventionParts.join(' OR '))
     }
 
-    //TODO: better handling for ages less than 1?
     // Age and sex -> filter.advanced
     let advancedParts = [];
-    if (aiExtractedData?.patient_age) {
+    if (aiExtractedData.patient_age) {
         advancedParts.push(`AREA[MinimumAge]RANGE[MIN, ${aiExtractedData.patient_age} years] AND AREA[MaximumAge]RANGE[${aiExtractedData.patient_age} years, MAX]`);
     }
-    if (aiExtractedData?.patient_sex) {
+    if (aiExtractedData.patient_sex) {
         advancedParts.push(`(AREA[Sex]${aiExtractedData.patient_sex.toUpperCase()} OR AREA[Sex]ALL)`)
     }
     if (advancedParts.length) {
@@ -142,7 +131,7 @@ async function fetchTrials(aiExtractedData, maxResults: number) {
 
         // Map to a compact, predictable trial object while keeping the raw
         // record so callers can access other fields if needed.
-        const trials = studies.map((s: any) => {
+            const trials = studies.map((s: any) => {
             const nctId = s.protocolSection?.identificationModule?.nctId
             return {
                 title: s.protocolSection?.identificationModule?.briefTitle,
@@ -153,8 +142,7 @@ async function fetchTrials(aiExtractedData, maxResults: number) {
                 csvUrl: `https://clinicaltrials.gov/api/v2/studies/${nctId}?format=csv`
             }
         })
-
-        return trials
+            return trials as Trial[]
     } catch (err: any) {
         throw new Error(`fetchTrials failed: ${err?.message ?? String(err)}`)
     }
