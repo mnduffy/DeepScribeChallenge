@@ -18,15 +18,14 @@ export default defineEventHandler(async (event) => {
 
         const trials = await fetchTrials(aiExtractedData, 10)
 
-        return { analysis: aiExtractedData, trials }
-
+        return { trials }
     } catch (err: any) {
         console.error('analyzeTranscript error:', err);
         return createError({ statusCode: 500, statusMessage: 'Unexpected error occurred' })
     }
 })
 
-const zSchema = z.object({
+const promptResultSchema = z.object({
     patient_age: z.number().int().min(0).nullable().optional(),
     patient_sex: z.enum(['male', 'female']).nullable().optional(),
     conditions: z.array(z.string()).nullable().optional(),
@@ -52,8 +51,7 @@ async function doAIAnalysis(transcript: string) {
             { role: 'user', content: transcript }
         ],
         temperature: 0,
-        text: { format: zodTextFormat(zSchema, 'study_extraction') }
-        //TODO: any other props? max_output_tokens: 800?
+        text: { format: zodTextFormat(promptResultSchema, 'study_extraction') }
     })
 
     //TODO: beef up error handling
@@ -140,19 +138,20 @@ async function fetchTrials(aiExtractedData, maxResults: number) {
         const data = await res.json()
         const studies = data?.studies
 
-        //TODO: should it be an error instead?
         if (!Array.isArray(studies)) return []
 
         // Map to a compact, predictable trial object while keeping the raw
         // record so callers can access other fields if needed.
         const trials = studies.map((s: any) => {
-            const nctId = s.protocolSection?.identificationModule?.nctId ?? null
-            const title = s.protocolSection?.identificationModule?.briefTitle ?? null
-            const status = s.protocolSection?.statusModule?.overallStatus ?? null
-            const conditions = s.protocolSection?.conditionsModule?.conditions ?? []
-            const interventions = s.protocolSection?.armsInterventionsModule?.interventions ?? []
-            const locations = s.protocolSection?.contactsLocationsModule?.locations ?? []
-            return { nctId, title, status, conditions, interventions, locations, raw: s }
+            const nctId = s.protocolSection?.identificationModule?.nctId
+            return {
+                title: s.protocolSection?.identificationModule?.briefTitle,
+                conditions: s.protocolSection?.conditionsModule?.conditions ?? [],
+                interventions: s.protocolSection?.armsInterventionsModule?.interventions ?? [],
+                locations: s.protocolSection?.contactsLocationsModule?.locations ?? [],
+                status: s.protocolSection?.statusModule?.overallStatus,
+                csvUrl: `https://clinicaltrials.gov/api/v2/studies/${nctId}?format=csv`
+            }
         })
 
         return trials

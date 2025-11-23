@@ -1,0 +1,32 @@
+Setting: Pediatric Clinic
+Participants:
+- Dr. Aisha Patel, MD (Pediatrician)
+- Mrs. Elena Torres (Mother)
+- Sofia Torres, 8-year-old female patient
+
+Pediatric Visit Transcript: Asthma Follow-Up
+Dr. Patel: Hi, Mrs. Torres. Hi Sofia! It’s great to see you both again. How have things been since our last visit?
+Mrs. Torres: Hi, Dr. Patel. Sofia’s been doing okay, but she’s had a few more episodes of wheezing lately, especially at night.
+Dr. Patel: I’m sorry to hear that. Sofia, can you tell me how you’ve been feeling?
+Sofia: Sometimes it’s hard to breathe when I run or when I’m sleeping. I have to use my inhaler a lot.
+Dr. Patel: That’s important to know. How often are you using your albuterol inhaler now?
+Mrs. Torres: Almost every night this past week. And a couple of times during the day when she’s playing outside.
+Dr. Patel: That’s more frequent than we’d like. Has she had any ER visits or needed oral steroids since our last appointment?
+Mrs. Torres: No ER visits, but we did have to use the prednisone you prescribed once last month.
+Dr. Patel: Okay. That suggests her asthma may not be as well-controlled as we’d like. Let’s review her current medications. She’s still on the low-dose Flovent inhaler twice a day?
+Mrs. Torres: Yes, we’ve been giving it to her every morning and night.
+Dr. Patel: Good. Any issues with using the spacer or remembering doses?
+Mrs. Torres: Not really. We’ve been pretty consistent.
+Dr. Patel: That’s great. Sofia, do you remember how to use your inhaler with the spacer?
+Sofia: Yes! I shake it, put it in the tube, breathe in slow, and hold it.
+Dr. Patel: Perfect technique. I’m proud of you. Now, have there been any changes at home—new pets, mold, or anything that might trigger her symptoms?
+Mrs. Torres: No new pets, but the weather’s been changing a lot lately. Cold mornings and warm afternoons.
+Dr. Patel: That can definitely be a trigger. Based on her increased symptoms, I think it’s time to step up her controller medication. I’d like to increase her Flovent to the medium dose—110 mcg, two puffs twice daily.
+Mrs. Torres: Okay. Will that help reduce the nighttime symptoms?
+Dr. Patel: That’s the goal. We’ll also keep the albuterol as needed, but if she’s using it more than twice a week, let me know. I’ll also order a peak flow meter so we can track her lung function at home.
+Mrs. Torres: Sounds good. Should we come back soon?
+Dr. Patel: Yes, let’s schedule a follow-up in four weeks. If symptoms worsen or she has trouble breathing, call us right away or go to urgent care.
+Sofia: Will I still be able to play soccer?
+Dr. Patel: Absolutely! We just want to make sure your lungs are strong and ready. With the new dose, you should feel better soon.
+Sofia: Yay!
+Dr. Patel: Great job, Sofia. Keep up the good work with your inhaler, and I’ll see you both soon.
