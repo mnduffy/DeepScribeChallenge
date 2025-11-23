@@ -9,14 +9,14 @@ Development was iterative: scaffold the project, integrate the ClinicalTrials AP
 ### Special focus areas
 
 - Prompting LLM, choosing model
-    - I explored several providers and models to select a practical option for this prototype, balancing functionality and cost.
-    - I had no prior experience prompting an LLM in this fashion. I suspect the prompt engineering could be improved, but I'm proud of the learning done to get this working.
+  - I explored several providers and models to select a practical option for this prototype, balancing functionality and cost.
+  - I had no prior experience prompting an LLM in this fashion. I suspect the prompt engineering could be improved, but I'm proud of the learning done to get this working.
 - Calling ClinicalTrials API
-    - It took a fair amount of time and effort to understand the interface and data structure to design useful filters and queries.
-    - Additional domain expertise and time to better grasp the data set would improve precision and usefulness of the filtering.
+  - It took a fair amount of time and effort to understand the interface and data structure to design useful filters and queries.
+  - Additional domain expertise and time to better grasp the data set would improve precision and usefulness of the filtering.
 - UX
-    - Created a basic, usable interface. I wish I had time to apply more polish and styling.
-    - Chose a set of fields that seemed useful to give the user a quick overview of each clinical trial. To enable users to learn more about specific trials, I chose to utilize the ClinicalTrials `/studies/{nctId}` API to download a CSV of the full results. That approach was to avoid developing intricate UI components due to time constraints, and because CSV is a format that common tools (e.g. Excel) can easily display.
+  - Created a basic, usable interface. I wish I had time to apply more polish and styling.
+  - Chose a set of fields that seemed useful to give the user a quick overview of each clinical trial. To enable users to learn more about specific trials, I chose to utilize the ClinicalTrials `/studies/{nctId}` API to download a CSV of the full results. That approach was to avoid developing intricate UI components due to time constraints, and because CSV is a format that common tools (e.g. Excel) can easily display.
 
 ## Link to deployed demo
 
@@ -25,20 +25,25 @@ Development was iterative: scaffold the project, integrate the ClinicalTrials AP
 ## How to run locally
 
 ### Prerequisites
+
 - Node.js 24.x (older versions may work)
 - npm
 
 ### Install dependencies
+
 ```
 npm install
 ```
 
 ### Configure OpenAI API key
+
 - Copy `.env.local.example` to create a `.env.local` file.
 - Set `OPENAI_API_KEY` to your key value.
 
 ### Run development server
+
 Start the development server on `http://localhost:3000`:
+
 ```
 npm run dev
 ```
